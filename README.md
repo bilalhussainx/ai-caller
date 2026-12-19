@@ -28,7 +28,8 @@ A working prototype, not a hardened production service:
 
 - Call state is held in memory, so a restart drops active calls.
 - Twilio webhook signature validation is not enabled yet.
-- Set your own `JWT_SECRET` and `TOKEN_ENCRYPTION_KEY`; the built-in fallbacks are for local development only.
+- Set your own `JWT_SECRET`; the built-in fallback is for local development only.
+- Google OAuth tokens are stored in the database without encryption.
 - There are no automated tests.
 
 ## Tech Stack
