@@ -1,10 +1,10 @@
 # AI Appointment Scheduler
 
-A multi-tenant SaaS platform that uses AI-powered voice calls to automatically schedule appointments. Callers speak naturally with an AI assistant that books appointments directly into Google Calendar.
+A multi-tenant appointment booking backend and dashboard. A caller phones a business, answers a guided set of questions by voice, and the appointment is written to that business's Google Calendar with an SMS confirmation.
 
 ## Features
 
-- **AI Voice Agent** - Natural conversation powered by Claude (Anthropic) that handles the entire booking flow
+- **Voice booking flow** - A fixed sequence (name, purpose, time slot, confirmation), with Claude interpreting the caller's answers
 - **Voice Integration** - Twilio-powered phone calls with speech-to-text and text-to-speech
 - **Google Calendar Sync** - Automatic calendar availability checking and event creation
 - **Multi-Tenant Architecture** - Each business gets their own phone number, calendar, and settings
@@ -21,6 +21,15 @@ A multi-tenant SaaS platform that uses AI-powered voice calls to automatically s
 5. Customer selects a slot and confirms
 6. Appointment is created in Google Calendar
 7. SMS confirmation is sent to the customer
+
+## Status and limitations
+
+A working prototype, not a hardened production service:
+
+- Call state is held in memory, so a restart drops active calls.
+- Twilio webhook signature validation is not enabled yet.
+- Set your own `JWT_SECRET` and `TOKEN_ENCRYPTION_KEY`; the built-in fallbacks are for local development only.
+- There are no automated tests.
 
 ## Tech Stack
 
@@ -49,7 +58,7 @@ A multi-tenant SaaS platform that uses AI-powered voice calls to automatically s
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/ai-caller.git
+git clone https://github.com/bilalhussainx/ai-caller.git
 cd ai-caller
 
 # Install backend dependencies
@@ -183,4 +192,9 @@ https://your-domain.com/voice/incoming
 
 ## License
 
-ISC
+ISC (as declared in `package.json`).
+
+## Author
+
+Bilal Hussain, full-stack and AI engineer, Toronto. [bilalhussain.dev](https://bilalhussain.dev) | [Upwork](https://www.upwork.com/freelancers/~014bd51899f5fff4db)
+
